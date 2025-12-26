@@ -1,0 +1,21 @@
+{
+    "folders": [
+        {
+            "name": "",
+            "path": "."
+        },
+        {
+            "name": "btree",
+            "path": "btree/",
+            "settings": {
+                "rust-analyzer.linkedProjects": [
+                    "btree/Cargo.toml"
+                ],
+            }
+        }
+    ],
+    "settings": {
+        "rust-analyzer.cargo.buildScripts.enable": true,
+        "rust-analyzer.checkOnSave.enable": true
+    }
+}
