@@ -1,0 +1,53 @@
+{
+    ".": {
+        "label": "root",
+        "children": [
+            "1",
+            "2",
+            "3"
+        ]
+    },
+    "1": {
+        "label": "one",
+        "children": [
+            "4"
+        ]
+    },
+    "2": {
+        "label": "two",
+        "children": []
+    },
+    "3": {
+        "label": "three",
+        "children": [
+            "4",
+            "5",
+            "6"
+        ]
+    },
+    "4": {
+        "label": "four",
+        "children": []
+    },
+    "5": {
+        "label": "five",
+        "children": [
+            "6",
+            "7"
+        ]
+    },
+    "6": {
+        "label": "six",
+        "children": []
+    },
+    "7": {
+        "label": "seven",
+        "children": [
+            "8"
+        ]
+    },
+    "8": {
+        "label": "eight",
+        "children": []
+    }
+}
