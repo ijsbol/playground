@@ -12,6 +12,15 @@
                     "btree/Cargo.toml"
                 ],
             }
+        },
+        {
+            "name": "gameoflife",
+            "path": "gameoflife/",
+            "settings": {
+                "rust-analyzer.linkedProjects": [
+                    "gameoflife/Cargo.toml"
+                ],
+            }
         }
     ],
     "settings": {
