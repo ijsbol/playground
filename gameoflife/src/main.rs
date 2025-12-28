@@ -1,7 +1,7 @@
 use minifb::{Key, KeyRepeat, MouseButton, MouseMode, Scale, Window, WindowOptions};
 
-const WIDTH: usize = 10;
-const HEIGHT: usize = 10;
+const WIDTH: usize = 20;
+const HEIGHT: usize = 20;
 const BUFFER_LEN: usize = WIDTH * HEIGHT;
 const WINDOW_TITLE_PLAYING: &str = "Game of Life - [SPACE to pause] [ESC to exit] [C to clear]";
 const WINDOW_TITLE_PAUSED: &str = "Game of Life - [SPACE to run] [ESC to exit] [C to clear]";
@@ -129,12 +129,12 @@ fn run_simulation_step(buffers: &mut [Vec<u32>; 2], buffer_index: &mut usize) {
         }
     }
     *buffer_index ^= 1; // flip between 0 and 1 buffer
-    render_to_terminal(&buffers, *buffer_index);
+    // render_to_terminal(&buffers, *buffer_index);
 }
 
 // note: there is a wrap around bug here, might say its a feature cus i cba to fix it.
 fn main() {
-    let mut run_simulation: bool = false;
+    let mut run_simulation: bool = true;
     let mut last_mouse_down_position: Option<(u32, u32)> = None;
     let mut buffers: [Vec<u32>; 2] = [vec![DEAD; BUFFER_LEN], vec![DEAD; BUFFER_LEN]];
 
@@ -146,9 +146,9 @@ fn main() {
     buffers[0][target_pixel + WIDTH] = ALIVE;
     buffers[0][target_pixel + WIDTH + 1] = ALIVE;
 
-    // buffers[0][WIDTH * 3 + 10] = ALIVE;
-    // buffers[0][WIDTH * 3 + 11] = ALIVE;
-    // buffers[0][WIDTH * 3 + 12] = ALIVE;
+    buffers[0][WIDTH * 3 + 10] = ALIVE;
+    buffers[0][WIDTH * 3 + 11] = ALIVE;
+    buffers[0][WIDTH * 3 + 12] = ALIVE;
 
     let mut buffer_index: usize = 0;
     let window_options = WindowOptions {
@@ -164,7 +164,9 @@ fn main() {
     window
         .update_with_buffer(&buffers[0], WIDTH, HEIGHT)
         .unwrap();
-    window.set_target_fps(60);
+
+    window.set_key_repeat_delay(0.5);
+    window.set_target_fps(10);
 
     while window.is_open() {
         handle_user_input(
