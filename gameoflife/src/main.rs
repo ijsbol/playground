@@ -168,6 +168,10 @@ fn main() {
     window.set_key_repeat_delay(0.5);
     window.set_target_fps(10);
 
+    let mut noise;
+    let mut carry;
+    let mut seed = 0xbeefu32;
+
     while window.is_open() {
         handle_user_input(
             &mut window,
@@ -180,6 +184,22 @@ fn main() {
         update_window_settings(&mut window, &run_simulation);
         if run_simulation {
             run_simulation_step(&mut buffers, &mut buffer_index);
+        }
+
+        for pixel in buffers[buffer_index].iter_mut() {
+            if pixel == &ALIVE {
+                continue;
+            }
+            noise = seed;
+            noise >>= 3;
+            noise ^= seed;
+            carry = noise & 1;
+            noise >>= 1;
+            seed >>= 1;
+            seed |= carry << 30;
+            noise &= 0xFF;
+
+            *pixel = (noise << 16) | (noise << 8) | noise;
         }
 
         window
